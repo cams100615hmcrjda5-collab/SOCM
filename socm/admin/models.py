@@ -20,5 +20,5 @@ class Estudiantes(models.Model):
     grado = models.CharField(max_length=50)
 
     def __str__(self):
-        return f"{self.usuario.nombre} - {self.grado}"
+        return self.usuario
     
