@@ -1,10 +1,10 @@
 from django.urls import path
-from django.contrib.auth.views import LoginView, LogoutView
-from .views import RegistroView,solo_para_usuarios
+from . import views
 
 urlpatterns = [
-    path('login/', LoginView.as_view(template_name='registration/login.html'), name='login'),
-    path('logout/', LogoutView.as_view(), name='logout'),
-    path('registro/', RegistroView.as_view(), name='registro'),
-    path('protegido/', solo_para_usuarios, name='protegido'),
+    path('', views.home, name='home'),  # <-- Agrega esta línea para home.html
+    path('login/', views.login_view, name='login'),
+    path('logout/', views.logout_view, name='logout'),
+    path('registro/', views.registro, name='registro'),
+    path('protegido/', views.protegido, name='protegido'),
 ]
