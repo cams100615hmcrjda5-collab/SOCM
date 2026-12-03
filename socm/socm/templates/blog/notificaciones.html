@@ -1,0 +1,18 @@
+{% extends 'blog/base.html' %}
+
+{% block title %}Notificaciones{% endblock %}
+
+{% block content %}
+<h2 class="fw-bold mb-4">Buzón de notificaciones</h2>
+<div class="card shadow">
+    <ul class="list-group list-group-flush">
+        {% for n in lista %}
+            <li class="list-group-item d-flex justify-content-between gap-3">
+                <span>{{ n.mensaje }}</span><span class="text-muted text-nowrap">hace {{ n.fecha|timesince }}</span>
+            </li>
+        {% empty %}
+            <li class="list-group-item text-muted">No tienes notificaciones.</li>
+        {% endfor %}
+    </ul>
+</div>
+{% endblock %}

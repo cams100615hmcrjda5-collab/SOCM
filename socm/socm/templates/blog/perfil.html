@@ -1,0 +1,31 @@
+{% extends 'blog/base.html' %}
+
+{% block title %}Perfil{% endblock %}
+
+{% block content %}
+<div class="card card-crema shadow p-4">
+    <h3 class="fw-bold mb-4">Perfil del alumno</h3>
+    <dl class="row mb-0">
+        <dt class="col-sm-4">Nombre</dt><dd class="col-sm-8">{{ alumno.nombre_alumno }}</dd>
+        <dt class="col-sm-4">Número de control</dt><dd class="col-sm-8">{{ alumno.num_control_alumno }}</dd>
+        <dt class="col-sm-4">CURP</dt><dd class="col-sm-8">{{ alumno.curp_alumno|default:"-" }}</dd>
+        <dt class="col-sm-4">Correo</dt><dd class="col-sm-8">{{ alumno.correo_alumno }}</dd>
+        <dt class="col-sm-4">Plantel</dt><dd class="col-sm-8">{{ alumno.plantel_alumno }}</dd>
+        <dt class="col-sm-4">Localidad</dt><dd class="col-sm-8">{{ alumno.localidad_alumno|default:"-" }}</dd>
+        <dt class="col-sm-4">Promedio general</dt><dd class="col-sm-8">{{ alumno.promedio_general|default_if_none:"-" }}</dd>
+        <dt class="col-sm-4">Turno</dt><dd class="col-sm-8">{{ alumno.turno_alumno|default:"-" }}</dd>
+        <dt class="col-sm-4">Carrera</dt><dd class="col-sm-8">{{ alumno.carrera_alumno|default:"-" }}</dd>
+        <dt class="col-sm-4">Grupo</dt><dd class="col-sm-8">{{ alumno.grupo_alumno }}</dd>
+        <dt class="col-sm-4">Semestre actual</dt><dd class="col-sm-8">{{ alumno.grado_alumno }}</dd>
+        <dt class="col-sm-4">Fecha de nacimiento</dt><dd class="col-sm-8">{{ alumno.fecha_nacimiento_alumno|date:"d/m/Y"|default:"-" }}</dd>
+        <dt class="col-sm-4">Estado de nacimiento</dt><dd class="col-sm-8">{{ alumno.estado_nacimiento_alumno|default:"-" }}</dd>
+        <dt class="col-sm-4">Sexo</dt><dd class="col-sm-8">{{ alumno.sexo_alumno|default:"-" }}</dd>
+        <dt class="col-sm-4">Enfermedades</dt><dd class="col-sm-8">{{ alumno.enfermedades_alumno|default:"Ninguna" }}</dd>
+        <dt class="col-sm-4">Teléfono</dt><dd class="col-sm-8">{{ alumno.telefono_alumno|default:"-" }}</dd>
+        <dt class="col-sm-4">Dirección</dt><dd class="col-sm-8">{{ alumno.direccion_alumno|default:"-" }}</dd>
+    </dl>
+    {% if rol == 'alumno' %}
+        <div class="mt-4"><a href="{% url 'perfil_editar' %}" class="btn btn-cecytos"><i class="bi bi-pencil me-1"></i>Completar / editar mis datos</a></div>
+    {% endif %}
+</div>
+{% endblock %}

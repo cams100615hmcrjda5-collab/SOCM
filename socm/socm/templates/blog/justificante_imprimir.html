@@ -1,0 +1,37 @@
+{% extends 'blog/base.html' %}
+
+{% block title %}Justificante{% endblock %}
+
+{% block content %}
+<div class="hoja shadow">
+    <div class="d-flex justify-content-between flex-wrap border-bottom pb-2 mb-3">
+        <strong>Colegio de Estudios Científicos y Tecnológicos del Estado de México</strong>
+        <span>Fecha: {{ j.fecha_solicitud|date:"d/m/Y" }}</span>
+    </div>
+    <h3 class="fw-bold text-center mb-3">Justificante</h3>
+    <p class="fs-5">Docente(s) del grupo <strong>{{ alumno.grupo_alumno }}</strong>, de la carrera de
+        <strong>{{ alumno.carrera_alumno|default:"________" }}</strong>, se les solicita justificar la(s) falta(s) del día(s)
+        <strong>{{ j.fecha_falta|date:"d/m/Y" }}{% if j.fecha_fin_falta and j.fecha_fin_falta != j.fecha_falta %} al {{ j.fecha_fin_falta|date:"d/m/Y" }}{% endif %}</strong>
+        al alumno(a) <strong>{{ alumno.nombre_alumno }}</strong>. Fecha de entrega al alumno(a): <strong>{{ j.fecha_solicitud|date:"d/m/Y" }}</strong>.</p>
+    <p><strong>Motivo:</strong> {{ j.motivo|linebreaksbr }}</p>
+
+    <div class="table-responsive">
+        <table class="table table-bordered border-dark align-middle">
+            <thead><tr><th>Materia</th><th>Nombre y firma del docente</th><th>Observaciones</th></tr></thead>
+            <tbody>
+                {% for f in filas %}
+                    <tr style="height: 3rem;"><td>{{ f.materia }}</td><td>{{ f.docente }}</td><td></td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <p>Estado:
+        <span class="badge {% if j.estado == 'aprobado' %}text-bg-success{% elif j.estado == 'rechazado' %}text-bg-danger{% else %}text-bg-warning{% endif %}">{{ j.get_estado_display }}</span>
+    </p>
+    <div class="no-imprimir d-flex gap-2">
+        <button type="button" class="btn btn-cecytos" onclick="window.print()"><i class="bi bi-printer me-1"></i>Imprimir</button>
+        <a href="{% url 'panel' %}" class="btn btn-outline-dark rounded-pill px-4">Volver</a>
+    </div>
+</div>
+{% endblock %}

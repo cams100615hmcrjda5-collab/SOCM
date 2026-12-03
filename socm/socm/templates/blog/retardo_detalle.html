@@ -1,0 +1,25 @@
+{% extends 'blog/base.html' %}
+
+{% block title %}Retardo{% endblock %}
+
+{% block content %}
+<div class="hoja shadow">
+    <div class="d-flex justify-content-between flex-wrap border-bottom pb-2 mb-3">
+        <strong>Colegio de Estudios Científicos y Tecnológicos del Estado de México</strong>
+        <span>Fecha: {{ retardo.fecha|date:"d/m/Y" }}</span>
+    </div>
+    <h3 class="fw-bold text-center mb-3">Retardo</h3>
+    <dl class="row">
+        <dt class="col-sm-4">Nombre del estudiante</dt><dd class="col-sm-8">{{ retardo.alumno.nombre_alumno }}</dd>
+        <dt class="col-sm-4">Grupo</dt><dd class="col-sm-8">{{ retardo.alumno.grupo_alumno }}</dd>
+        <dt class="col-sm-4">Semestre</dt><dd class="col-sm-8">{{ retardo.alumno.grado_alumno }}</dd>
+        <dt class="col-sm-4">Hora de llegada</dt><dd class="col-sm-8">{{ retardo.hora_llegada|time:"H:i" }}</dd>
+        <dt class="col-sm-4">Motivo</dt><dd class="col-sm-8">{{ retardo.motivo|linebreaksbr }}</dd>
+        <dt class="col-sm-4">Generado por</dt><dd class="col-sm-8">{{ retardo.docente|default:"Administración" }}</dd>
+    </dl>
+    <div class="no-imprimir d-flex gap-2">
+        <button type="button" class="btn btn-cecytos" onclick="window.print()"><i class="bi bi-printer me-1"></i>Imprimir</button>
+        <a href="{% url 'panel' %}" class="btn btn-outline-dark rounded-pill px-4">Volver</a>
+    </div>
+</div>
+{% endblock %}

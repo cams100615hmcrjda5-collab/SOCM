@@ -1,0 +1,29 @@
+{% extends 'blog/base.html' %}
+
+{% block title %}Panel del docente{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+    <h2 class="fw-bold mb-0">{{ docente.nombre_docente }}</h2>
+    <div class="d-flex flex-wrap gap-2">
+        <a href="{% url 'justificar_faltas' %}" class="btn btn-cecytos"><i class="bi bi-file-earmark-plus me-1"></i>Justificar falta</a>
+        <a href="{% url 'asistencia' %}" class="btn btn-cecytos"><i class="bi bi-check2-square me-1"></i>Registrar asistencia</a>
+        <a href="{% url 'crear_reporte' %}" class="btn btn-cecytos"><i class="bi bi-plus-circle me-1"></i>Nuevo reporte</a>
+        <a href="{% url 'crear_retardo' %}" class="btn btn-cecytos"><i class="bi bi-clock me-1"></i>Nuevo retardo</a>
+        <a href="{% url 'alumnos' %}" class="btn btn-outline-light rounded-pill"><i class="bi bi-people me-1"></i>Alumnos</a>
+        <a href="{% url 'avisos' %}" class="btn btn-outline-light rounded-pill"><i class="bi bi-megaphone me-1"></i>Enviar aviso</a>
+    </div>
+</div>
+
+{% include 'blog/_estadisticas.html' %}
+
+<div class="card shadow mb-4">
+    <div class="card-header fw-bold">Reportes que he creado</div>
+    <div class="card-body">{% include 'blog/_tabla_reportes.html' %}</div>
+</div>
+
+<div class="card shadow">
+    <div class="card-header fw-bold">Retardos que he creado</div>
+    <div class="card-body">{% include 'blog/_tabla_retardos.html' %}</div>
+</div>
+{% endblock %}

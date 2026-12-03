@@ -1,0 +1,36 @@
+{% extends 'blog/base.html' %}
+
+{% block title %}Alumnos{% endblock %}
+
+{% block content %}
+<h2 class="fw-bold mb-4">Alumnos</h2>
+<form class="row g-2 mb-3" method="get">
+    <div class="col"><input type="search" name="q" value="{{ q }}" class="form-control" placeholder="Buscar por nombre, número de control, grupo o CURP"></div>
+    <div class="col-auto"><button class="btn btn-cecytos">Buscar</button></div>
+</form>
+<div class="card shadow">
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead><tr><th>Nombre</th><th>No. de control</th><th>Grupo</th><th>Semestre</th><th>Turno</th><th></th></tr></thead>
+                <tbody>
+                    {% for a in lista %}
+                        <tr>
+                            <td>{{ a.nombre_alumno }}</td><td>{{ a.num_control_alumno }}</td><td>{{ a.grupo_alumno }}</td>
+                            <td>{{ a.grado_alumno }}</td><td>{{ a.turno_alumno|default:"-" }}</td>
+                            <td class="text-nowrap">
+                                <a class="btn btn-outline-primary btn-sm" href="{% url 'alumno_detalle' a.pk %}">Ver</a>
+                                <a class="btn btn-outline-primary btn-sm" href="{% url 'calificar_alumno' a.pk %}">Calificar</a>
+                                <a class="btn btn-outline-primary btn-sm" href="{% url 'crear_reporte' %}?alumno={{ a.pk }}">Reporte</a>
+                                <a class="btn btn-outline-primary btn-sm" href="{% url 'crear_retardo' %}?alumno={{ a.pk }}">Retardo</a>
+                            </td>
+                        </tr>
+                    {% empty %}
+                        <tr><td colspan="6" class="text-center text-muted">No se encontraron alumnos.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

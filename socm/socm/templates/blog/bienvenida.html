@@ -1,0 +1,11 @@
+{% extends 'blog/base.html' %}
+
+{% block title %}Bienvenida - cecytos.mx{% endblock %}
+
+{% block content %}
+<div class="card card-crema text-center p-5">
+    <h1 class="fw-bold">Bienvenido a cecytos.mx</h1>
+    <p class="lead">Sistema para gestionar los reportes de los alumnos.</p>
+    <div><a href="{% url 'index' %}" class="btn btn-cecytos">Continuar</a></div>
+</div>
+{% endblock %}

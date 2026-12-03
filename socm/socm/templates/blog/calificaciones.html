@@ -1,0 +1,40 @@
+{% extends 'blog/base.html' %}
+
+{% block title %}Calificaciones{% endblock %}
+
+{% block content %}
+<h2 class="fw-bold mb-1">Calificaciones</h2>
+<p class="text-info">{{ alumno.nombre_alumno }} | Grupo {{ alumno.grupo_alumno }}</p>
+
+<div class="d-flex flex-wrap gap-2 mb-4">
+    {% for s in semestres %}
+        <a class="btn {% if s == semestre %}btn-cecytos{% else %}btn-outline-light rounded-pill{% endif %}" href="?semestre={{ s }}">Semestre {{ s }}</a>
+    {% endfor %}
+</div>
+
+<div class="card shadow">
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table align-middle text-center mb-0">
+                <thead><tr><th class="text-start">Materia</th><th>Parcial 1</th><th>Parcial 2</th><th>Parcial 3</th><th>Total</th></tr></thead>
+                <tbody>
+                    {% for f in filas %}
+                        <tr>
+                            <td class="text-start">{{ f.materia.nombre }}</td>
+                            <td>{{ f.parcial1|default_if_none:"-" }}</td>
+                            <td>{{ f.parcial2|default_if_none:"-" }}</td>
+                            <td>{{ f.parcial3|default_if_none:"-" }}</td>
+                            <td class="fw-bold">{{ f.total|default_if_none:"-" }}</td>
+                        </tr>
+                    {% empty %}
+                        <tr><td colspan="5" class="text-muted">Todavía no hay calificaciones en el semestre {{ semestre }}.</td></tr>
+                    {% endfor %}
+                </tbody>
+                {% if promedio is not None %}
+                    <tfoot><tr><th colspan="4" class="text-end">Promedio del semestre</th><th>{{ promedio }}</th></tr></tfoot>
+                {% endif %}
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

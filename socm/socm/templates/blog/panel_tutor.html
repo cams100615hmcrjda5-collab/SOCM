@@ -1,0 +1,37 @@
+{% extends 'blog/base.html' %}
+
+{% block title %}Panel del tutor{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+    <div>
+        <h2 class="fw-bold mb-0">{{ tutor.nombre_tutor }}</h2>
+        {% if alumno %}
+            <small class="text-info">Alumno: {{ alumno.nombre_alumno }} | No. de control: {{ alumno.num_control_alumno }} | Grado: {{ alumno.grado_alumno }} | Grupo: {{ alumno.grupo_alumno }}</small>
+        {% endif %}
+    </div>
+    {% if alumno %}
+        <div>
+            
+            <a href="{% url 'calificaciones' %}" class="btn btn-outline-light rounded-pill"><i class="bi bi-journal-check me-1"></i>Calificaciones</a>
+        </div>
+    {% endif %}
+</div>
+
+{% if alumnos.count > 1 %}
+    <form method="get" class="mb-4 d-flex align-items-center gap-2">
+        <label for="alumno" class="fw-semibold">Alumno:</label>
+        <select name="alumno" id="alumno" class="form-select w-auto" onchange="this.form.submit()">
+            {% for a in alumnos %}
+                <option value="{{ a.pk }}" {% if a.pk == alumno.pk %}selected{% endif %}>{{ a.nombre_alumno }} (Grupo {{ a.grupo_alumno }})</option>
+            {% endfor %}
+        </select>
+    </form>
+{% endif %}
+
+{% if alumno %}
+    {% include 'blog/_resumen_alumno.html' %}
+{% else %}
+    <div class="alert alert-info">Todavía no tienes alumnos vinculados. Pide al personal administrativo que los vincule a tu cuenta.</div>
+{% endif %}
+{% endblock %}

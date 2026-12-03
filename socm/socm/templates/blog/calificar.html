@@ -1,0 +1,23 @@
+{% extends 'blog/base.html' %}
+
+{% block title %}Capturar calificaciones{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-6">
+        <div class="card card-crema shadow p-4">
+            <h3 class="fw-bold mb-1">Capturar calificaciones</h3>
+            <p class="mb-4">{{ alumno.nombre_alumno }} · grupo {{ alumno.grupo_alumno }} · semestre {{ alumno.grado_alumno }}</p>
+            <form method="post">
+                {% csrf_token %}
+                {% include 'blog/_campos.html' %}
+                <p class="small mt-3 mb-0">Si ya existe una calificación de esa materia, se actualiza. Deja vacíos los parciales que aún no se evalúan.</p>
+                <div class="d-flex gap-2 mt-4">
+                    <button type="submit" class="btn btn-cecytos">Guardar</button>
+                    <a href="{% url 'alumno_detalle' alumno.pk %}" class="btn btn-outline-dark rounded-pill px-4">Cancelar</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

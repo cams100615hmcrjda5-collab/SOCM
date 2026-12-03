@@ -1,0 +1,12 @@
+{% extends 'blog/base.html' %}
+{% load static %}
+
+{% block title %}Calendario escolar{% endblock %}
+
+{% block content %}
+<h2 class="fw-bold mb-4">Calendario escolar</h2>
+<div class="row g-3">
+    <div class="col-lg-6"><div class="bg-white p-2 rounded-3"><img src="{% static 'blog/img/calendario.jpg' %}" alt="Calendario escolar 2025-2026" class="img-fluid"></div></div>
+    <div class="col-lg-6"><div class="bg-white p-2 rounded-3"><img src="{% static 'blog/img/calendario_simbologia.jpg' %}" alt="Simbología del calendario escolar" class="img-fluid"></div></div>
+</div>
+{% endblock %}
