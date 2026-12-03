@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal De Alumnos</title>
+     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+    :root {
+        /* Azul oscuro del texto y el logo "SCM" */
+        --bs-navy: #0F2E4D;
+        --bs-navy-dark: #081B2E;
+        /* Verde azulado (Teal) del triángulo izquierdo y detalle del logo */
+        --bs-teal: #3B7A77;
+        --bs-teal-hover: #2C5E5B;
+        /* Azul grisáceo claro de los inputs, el botón y el triángulo derecho */
+        --bs-slate-blue: #96AFC4;
+        --bs-slate-blue-hover: #7D99B2;
+        /* Fondo blanco azulado muy suave */
+        --bs-bg-ice: #F2F7FA;
+        --bs-border-color: #D5E1EB;
+    }
+
+    body {
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        background-color: var(--bs-bg-ice);
+        color: var(--bs-navy);
+    }
+
+    .navbar-custom {
+        background-color: var(--bs-navy);
+        border-bottom: 3px solid var(--bs-teal);
+    }
+
+    .navbar-custom .navbar-brand {
+        color: #FFFFFF;
+        font-weight: 700;
+    }
+
+    .navbar-custom .nav-link {
+        color: rgba(255, 255, 255, 0.85);
+        font-weight: 500;
+    }
+
+    .navbar-custom .nav-link:hover, .navbar-custom .nav-link.active {
+        color: #FFFFFF;
+        background-color: rgba(59, 122, 119, 0.35); /* Tinte verde azulado */
+    }
+
+    /* Botón principal estilo el de la imagen */
+    .btn-navy {
+        background-color: var(--bs-slate-blue);
+        color: #FFFFFF;
+        font-weight: 600;
+        border: none;
+    }
+
+    .btn-navy:hover {
+        background-color: var(--bs-slate-blue-hover);
+        color: #FFFFFF;
+    }
+
+    /* Botón alternativo usando el verde azulado de la izquierda */
+    .btn-teal {
+        background-color: var(--bs-teal);
+        color: #FFFFFF;
+    }
+
+    .btn-teal:hover {
+        background-color: var(--bs-teal-hover);
+        color: #FFFFFF;
+    }
+
+    /* Inputs con el tono azul grisáceo de la imagen */
+    .form-control-custom {
+        background-color: var(--bs-slate-blue);
+        color: #FFFFFF;
+        border: none;
+    }
+
+    .footer-custom {
+        background-color: #FFFFFF;
+        border-top: 1px solid var(--bs-border-color);
+        color: var(--bs-navy);
+    }
+</style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-xl navbar-dark navbar-custom sticky-top">
+        <div class="container-fluid px-lg-4">
+            <a class="navbar-brand d-flex align-items-center gap-2" href="base.html">
+                <i class="bi bi-bank2 fs-4"></i>
+                <span>SISTEMA ESCOLAR</span>
+            </a>
+
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarGenericMenu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarGenericMenu">
+                <ul class="navbar-nav me-auto mb-2 mb-xl-0 ms-xl-3">
+                    <li class="nav-item">
+                        <a class="nav-link d-flex align-items-center gap-1" href="base.html">
+                            <i class="bi bi-house-door"></i> Inicio
+                        </a>
+                    </li>
+
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle d-flex align-items-center gap-1" href="#" role="button" data-bs-toggle="dropdown">
+                            <i class="bi bi-people"></i> Comunidad Escolar
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="pantallas_alumnos_4.html"><i class="bi bi-person-badge"></i> Alumnos</a></li>
+                            <li><a class="dropdown-item" href="pantalla_profesores_4.html"><i class="bi bi-person-workspace"></i> Profesores</a></li>
+                            <li><a class="dropdown-item" href="pantalla_orientadores_4.html"><i class="bi bi-person-heart"></i> Orientadores</a></li>
+                            <li><a class="dropdown-item" href="pantalla_papas_4.html"><i class="bi bi-people"></i> Padres / Tutores</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle d-flex align-items-center gap-1" href="#" role="button" data-bs-toggle="dropdown">
+                            <i class="bi bi-journal-bookmark"></i> Académico
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="pantalla_especialidades_4.html"><i class="bi bi-award"></i> Especialidades</a></li>
+                            <li><a class="dropdown-item" href="pantallas_de_materias_3.html"><i class="bi bi-book"></i> Materias</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle active d-flex align-items-center gap-1" href="#" role="button" data-bs-toggle="dropdown">
+                            <i class="bi bi-diagram-3"></i> Organización
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="pantalla_grupos_4.html"><i class="bi bi-grid-3x3-gap"></i> Grupos</a></li>
+                            <li><a class="dropdown-item" href="pantalla_semestre_4.html"><i class="bi bi-calendar3"></i> Semestres</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="pantalla_horario_4.html"><i class="bi bi-clock"></i> Horarios</a></li>
+                            <li><a class="dropdown-item" href="pantalla_turno_4.html"><i class="bi bi-sun-moon"></i> Turnos</a></li>
+                        </ul>
+                    </li>
+                </ul>
+
+                <div class="d-flex align-items-center gap-3">
+                    <div class="dropdown ms-auto">
+                        <a href="#" class="d-flex align-items-center text-white text-decoration-none dropdown-toggle" data-bs-toggle="dropdown">
+                            <div class="rounded-circle bg-white text-dark d-flex align-items-center justify-content-center me-2 fw-bold" style="width: 36px; height: 36px;">
+                                AD
+                            </div>
+                            <div class="d-none d-md-block text-start">
+                                <div class="fw-semibold lh-1" style="font-size: 0.875rem;">Admin General</div>
+                                <small class="text-white-50" style="font-size: 0.75rem;">Administrador</small>
+                            </div>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end shadow">
+                            <li><a class="dropdown-item" href="#"><i class="bi bi-person"></i> Mi Perfil</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item text-danger" href="#"><i class="bi bi-box-arrow-right text-danger"></i> Cerrar Sesión</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+    
+</body>
+</html>

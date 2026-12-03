@@ -1,0 +1,135 @@
+:root {
+    --bs-navy: #0F2E4D;
+    --bs-navy-dark: #081B2E;
+    --bs-teal: #3B7A77;
+    --bs-teal-light: #699896;
+    --bs-teal-hover: #2C5E5B;
+    --bs-slate-blue: #96AFC4;
+    --bs-sidebar-bg: #C5D0D8;
+    --bs-header-gray: #C7D0D8;
+    --bs-bg-ice: #EEF6FA;
+    --bs-border-color: #D5E1EB;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: #FFFFFF;
+    color: var(--bs-navy);
+    overflow-x: hidden;
+}
+
+/* Barra Lateral (Sidebar) */
+.sidebar {
+    background-color: var(--bs-sidebar-bg);
+    min-height: 100vh;
+    width: 240px;
+    flex-shrink: 0;
+}
+
+.logo-box {
+    background-color: #FFFFFF;
+    padding: 15px;
+    text-align: center;
+    border-bottom: 1px solid var(--bs-border-color);
+}
+
+/* Botones tipo píldora laterales */
+.nav-pill-custom {
+    background-color: var(--bs-teal);
+    color: #FFFFFF;
+    font-weight: 600;
+    font-size: 1.25rem;
+    border-radius: 0 50px 50px 0;
+    padding: 18px 25px;
+    margin-right: 15px;
+    margin-bottom: 20px;
+    display: block;
+    text-decoration: none;
+    text-align: center;
+    transition: all 0.2s ease-in-out;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+}
+
+.nav-pill-custom:hover {
+    background-color: var(--bs-teal-hover);
+    color: #FFFFFF;
+    transform: translateX(4px);
+}
+
+.nav-pill-custom.active {
+    background-color: var(--bs-teal-light);
+    color: #1E293B;
+    font-weight: 700;
+}
+
+/* Píldoras superiores */
+.top-pill {
+    background-color: var(--bs-slate-blue);
+    color: #0F172A;
+    font-weight: 700;
+    border-radius: 50px;
+    padding: 14px 32px;
+    display: inline-block;
+    font-size: 1rem;
+}
+
+/* Contenedor principal de métricas */
+.dashboard-container {
+    background-color: var(--bs-bg-ice);
+    border-radius: 25px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(15, 46, 77, 0.05);
+}
+
+.dashboard-header {
+    background-color: var(--bs-header-gray);
+    padding: 14px 25px;
+    font-weight: 700;
+    color: #0F172A;
+    font-size: 1.05rem;
+}
+
+/* Tarjetas KPI tipo píldora */
+.kpi-pill {
+    background-color: var(--bs-slate-blue);
+    border-radius: 50px;
+    padding: 10px 22px;
+    color: #0F172A;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-width: 175px;
+}
+
+.kpi-pill-title {
+    font-size: 0.78rem;
+    font-weight: 700;
+    margin-bottom: 2px;
+    text-align: center;
+}
+
+.kpi-pill-value {
+    font-size: 1rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+/* Tarjetas de gráficas */
+.chart-card {
+    background-color: #FFFFFF;
+    border-radius: 16px;
+    padding: 22px;
+    border: 1px solid #E2E8F0;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+    height: 100%;
+}
+
+.day-row {
+    background-color: #F8FAFC;
+    border-radius: 10px;
+    padding: 10px 15px;
+    margin-bottom: 10px;
+}
