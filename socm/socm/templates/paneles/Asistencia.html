@@ -7,7 +7,7 @@
     <title>Asistencias - SOCM</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{% static 'styles.css' %}">
 
     <style>
@@ -134,14 +134,38 @@
             height: 100%;
         }
 
-        .day-row {
-            background-color: #F8FAFC;
-            border-radius: 10px;
-            padding: 10px 15px;
-            margin-bottom: 10px;
+        .btn-socm {
+            background-color: var(--bs-teal);
+            color: #FFFFFF;
+            font-weight: 600;
+            border-radius: 50px;
+            padding: 10px 28px;
+            border: none;
+            transition: all 0.2s ease;
+        }
+
+        .btn-socm:hover {
+            background-color: var(--bs-teal-hover);
+            color: #FFFFFF;
+        }
+
+        .table-socm thead th {
+            background-color: var(--bs-navy);
+            color: #FFFFFF;
+            font-weight: 600;
+            font-size: 0.88rem;
+            border: none;
+            padding: 12px 15px;
+        }
+
+        .table-socm thead th:first-child {
+            border-radius: 10px 0 0 10px;
+        }
+
+        .table-socm thead th:last-child {
+            border-radius: 0 10px 10px 0;
         }
     </style>
-
 </head>
 <body>
 
@@ -154,8 +178,8 @@
         </div>
 
         <nav class="mt-2">
-            <a href="{% url 'panel_docente' %}" class="nav-pill-custom active">Calificaciones</a>
-            <a href="{% url 'panel_asistencia' %}" class="nav-pill-custom">Asistencias</a>
+            <a href="{% url 'panel_docente' %}" class="nav-pill-custom">Calificaciones</a>
+            <a href="{% url 'panel_asistencia' %}" class="nav-pill-custom active">Asistencias</a>
             <a href="{% url 'panel_bitacora' %}" class="nav-pill-custom">Bitacora<br>actitudinal</a>
         </nav>
         
@@ -165,20 +189,159 @@
             </a>
         </div>
     </aside>
+
     <main class="flex-grow-1 p-4">
         <div class="d-flex flex-wrap gap-3 mb-4">
             <div class="top-pill">Panel del Docente</div>
             <div class="top-pill">Gestión del Plantel Toluca</div>
         </div>
-        <div class="dashboard-container pb-4">            
-            <div class="dashboard-header">
-                Asistencias
-            </div></div>
-        
+
+        <!-- Mensajes de confirmación o error de Django -->
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags|default:'info' }} alert-dismissible fade show rounded-4 shadow-sm" role="alert">
+                    <i class="bi bi-check-circle-fill me-2"></i>{{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <div class="dashboard-container pb-4">
+            <div class="dashboard-header d-flex justify-content-between align-items-center flex-wrap gap-2">
+                <span><i class="bi bi-calendar2-check me-2"></i>Control de Asistencias</span>
+                {% if ya_registrada %}
+                    <span class="badge rounded-pill text-bg-success px-3 py-2">
+                        <i class="bi bi-check2-all me-1"></i>Lista registrada en esta fecha
+                    </span>
+                {% else %}
+                    <span class="badge rounded-pill text-bg-warning px-3 py-2">
+                        <i class="bi bi-clock-history me-1"></i>Pendiente de registrar
+                    </span>
+                {% endif %}
+            </div>
+
+            <div class="p-4">
+                <!-- Barra superior: KPIs + Selector de fecha -->
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+                    <div class="d-flex flex-wrap gap-3">
+                        <div class="kpi-pill">
+                            <span class="kpi-pill-title">Alumnos Asignados</span>
+                            <span class="kpi-pill-value">
+                                <i class="bi bi-people-fill"></i> {{ cantidad_alumnos }}
+                            </span>
+                        </div>
+                        <div class="kpi-pill">
+                            <span class="kpi-pill-title">Fecha de Pase</span>
+                            <span class="kpi-pill-value">
+                                <i class="bi bi-calendar-event"></i> {{ fecha_seleccionada|date:"d/m/Y" }}
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Formulario GET para cambiar la fecha -->
+                    <form method="get" class="d-flex align-items-center gap-2 bg-white px-3 py-2 rounded-pill border shadow-sm">
+                        <label for="fecha" class="fw-semibold small mb-0 text-nowrap">Cambiar fecha:</label>
+                        <input type="date" id="fecha" name="fecha"
+                               class="form-control form-control-sm border-0 fw-semibold"
+                               value="{{ fecha_seleccionada|date:'Y-m-d' }}"
+                               onchange="this.form.submit()">
+                    </form>
+                </div>
+
+                <!-- Tarjeta principal con la tabla de pase de lista -->
+                <div class="chart-card">
+                    <form method="post">
+                        {% csrf_token %}
+                        <input type="hidden" name="fecha" value="{{ fecha_seleccionada|date:'Y-m-d' }}">
+
+                        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+                            <h6 class="fw-bold mb-0" style="color: var(--bs-navy);">
+                                Listado de Alumnos
+                            </h6>
+                            {% if asignaciones %}
+                                <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill px-3" onclick="marcarTodosPresentes()">
+                                    <i class="bi bi-check-all me-1"></i>Marcar todos Presente
+                                </button>
+                            {% endif %}
+                        </div>
+
+                        <div class="table-responsive">
+                            <table class="table table-hover align-middle table-socm">
+                                <thead>
+                                    <tr>
+                                        <th>Alumno</th>
+                                        <th>Matrícula / Grupo</th>
+                                        <th>Materia</th>
+                                        <th style="width: 190px;">Estado</th>
+                                        <th>Observaciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for item in asignaciones %}
+                                    <tr>
+                                        <td class="fw-semibold">
+                                            {{ item.alumno.first_name|default:item.alumno.username }}
+                                        </td>
+                                        <td>
+                                            <span class="badge bg-light text-dark border">
+                                                {{ item.alumno.perfil.grupo|default:"Sin grupo" }}
+                                            </span>
+                                            {% if item.alumno.perfil.matricula %}
+                                                <small class="text-muted ms-1">{{ item.alumno.perfil.matricula }}</small>
+                                            {% endif %}
+                                        </td>
+                                        <td>
+                                            <span class="fw-medium" style="color: var(--bs-teal);">{{ item.materia }}</span>
+                                        </td>
+                                        <td>
+                                            <select name="estado_{{ item.id }}" class="form-select form-select-sm rounded-pill fw-semibold select-estado">
+                                                <option value="presente" {% if item.estado_actual == 'presente' %}selected{% endif %}>Presente</option>
+                                                <option value="falta" {% if item.estado_actual == 'falta' %}selected{% endif %}>Falta</option>
+                                                <option value="retardo" {% if item.estado_actual == 'retardo' %}selected{% endif %}>Retardo</option>
+                                                <option value="justificado" {% if item.estado_actual == 'justificado' %}selected{% endif %}>Justificado</option>
+                                            </select>
+                                        </td>
+                                        <td>
+                                            <input type="text"
+                                                   name="obs_{{ item.id }}"
+                                                   value="{{ item.obs_actual }}"
+                                                   class="form-control form-control-sm rounded-pill"
+                                                   placeholder="Ej. Llegó 10 min tarde...">
+                                        </td>
+                                    </tr>
+                                    {% empty %}
+                                    <tr>
+                                        <td colspan="5" class="text-center py-4 text-muted">
+                                            <i class="bi bi-inbox fs-3 d-block mb-2"></i>
+                                            Aún no tienes alumnos asignados. Solicita al administrador que realice las asignaciones.
+                                        </td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+
+                        {% if asignaciones %}
+                        <div class="d-flex justify-content-end mt-4">
+                            <button type="submit" class="btn btn-socm shadow-sm">
+                                <i class="bi bi-save2 me-2"></i>Guardar Asistencia
+                            </button>
+                        </div>
+                        {% endif %}
+                    </form>
+                </div>
+            </div>
+        </div>
     </main>
-    
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    function marcarTodosPresentes() {
+        document.querySelectorAll('.select-estado').forEach(select => {
+            select.value = 'presente';
+        });
+    }
+</script>
 </body>
-</html>s
+</html>

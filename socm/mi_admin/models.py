@@ -1,7 +1,6 @@
 from django.db import models
 from django.contrib.auth.models import User
-
-
+from django.utils import timezone
 class Perfil(models.Model):
     ROLES = (
         ('admin', 'Administrador'),
@@ -80,3 +79,34 @@ class Calificacion(models.Model):
 
     def __str__(self):
         return f"{self.alumno.username} - {self.materia}: {self.puntaje}"
+
+
+
+class Asistencia(models.Model):
+    ESTADOS = (
+        ('presente', 'Presente'),
+        ('falta', 'Falta'),
+        ('retardo', 'Retardo'),
+        ('justificado', 'Justificado'),
+    )
+    docente = models.ForeignKey(
+        User,
+        on_delete=models.CASCADE,
+        related_name='asistencias_docente'
+    )
+    alumno = models.ForeignKey(
+        User,
+        on_delete=models.CASCADE,
+        related_name='asistencias_alumno'
+    )
+    materia = models.CharField(max_length=80, default='General')
+    fecha = models.DateField(default=timezone.localdate)
+    estado = models.CharField(max_length=15, choices=ESTADOS, default='presente')
+    observaciones = models.CharField(max_length=200, blank=True, default='')
+
+    class Meta:
+        unique_together = ('docente', 'alumno', 'materia', 'fecha')
+        ordering = ['-fecha']
+
+    def __str__(self):
+        return f"{self.fecha} - {self.alumno.username} ({self.materia}): {self.get_estado_display()}"

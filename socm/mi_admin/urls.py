@@ -15,5 +15,5 @@ urlpatterns = [
     path('panel/gestion/', views.panel_gestion, name='panel_gestion'),
     path('panel/asistencias_alumnos/', views.asistencias_alumnos, name='asistencias_alumnos'),
     path('panel/reportes/', views.panel_reportes, name='panel_reportes'),
-    
+
 ]

@@ -1,5 +1,8 @@
 from django.contrib import admin
 from .models import Perfil, AsignacionAlumno, Reporte
+from .models import Perfil, AsignacionAlumno, Reporte, Calificacion, Asistencia
+
+admin.site.register(Asistencia)
 
 
 @admin.register(Perfil)

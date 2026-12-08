@@ -3,8 +3,10 @@ from django.contrib.auth import authenticate, login, logout
 from django.contrib.auth.models import User
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
+from django.utils import timezone
+from django.db.models import Count, Q
 from .forms import RegistroForm, LoginCorreoForm
-from .models import Perfil, AsignacionAlumno, Reporte, Calificacion
+from .models import Perfil, AsignacionAlumno, Reporte, Calificacion, Asistencia
 
 
 def bienvenida(request):
@@ -78,6 +80,7 @@ def logout_view(request):
 def panel_alumno(request):
     mis_reportes = Reporte.objects.filter(alumno=request.user).select_related('docente').order_by('-fecha')
     mis_calificaciones = Calificacion.objects.filter(alumno=request.user).select_related('docente').order_by('-fecha')
+    mis_asistencias = Asistencia.objects.filter(alumno=request.user)
 
     promedio_alumno = None
     if mis_calificaciones.exists():
@@ -86,10 +89,17 @@ def panel_alumno(request):
             2
         )
 
+    porcentaje_asistencia = 100
+    total_asistencias = mis_asistencias.count()
+    if total_asistencias > 0:
+        validas = mis_asistencias.filter(estado__in=['presente', 'justificado']).count()
+        porcentaje_asistencia = round((validas / total_asistencias) * 100, 1)
+
     context = {
         'mis_reportes': mis_reportes,
         'mis_calificaciones': mis_calificaciones,
         'promedio_alumno': promedio_alumno,
+        'porcentaje_asistencia': porcentaje_asistencia,
     }
     return render(request, 'paneles/alumnos.html', context)
 
@@ -171,10 +181,57 @@ def panel_docente(request):
 
 @login_required
 def panel_asistencia(request):
-    asignaciones = AsignacionAlumno.objects.filter(docente=request.user).select_related('alumno', 'alumno__perfil')
+    asignaciones = AsignacionAlumno.objects.filter(
+        docente=request.user
+    ).select_related('alumno', 'alumno__perfil')
+
+    fecha_str = request.GET.get('fecha') or request.POST.get('fecha')
+    try:
+        fecha_seleccionada = timezone.datetime.strptime(fecha_str, '%Y-%m-%d').date() if fecha_str else timezone.localdate()
+    except ValueError:
+        fecha_seleccionada = timezone.localdate()
+
+    if request.method == 'POST':
+        guardados = 0
+        for asignacion in asignaciones:
+            estado = request.POST.get(f'estado_{asignacion.id}')
+            obs = request.POST.get(f'obs_{asignacion.id}', '').strip()
+
+            if estado in ['presente', 'falta', 'retardo', 'justificado']:
+                Asistencia.objects.update_or_create(
+                    docente=request.user,
+                    alumno=asignacion.alumno,
+                    materia=asignacion.materia,
+                    fecha=fecha_seleccionada,
+                    defaults={
+                        'estado': estado,
+                        'observaciones': obs
+                    }
+                )
+                guardados += 1
+
+        if guardados > 0:
+            messages.success(request, f"Asistencia del {fecha_seleccionada.strftime('%d/%m/%Y')} guardada correctamente.")
+        return redirect(f"{request.path}?fecha={fecha_seleccionada}")
+
+    registros_fecha = Asistencia.objects.filter(
+        docente=request.user,
+        fecha=fecha_seleccionada
+    )
+    mapa_asistencias = {
+        (r.alumno_id, r.materia): r for r in registros_fecha
+    }
+
+    for asignacion in asignaciones:
+        reg = mapa_asistencias.get((asignacion.alumno_id, asignacion.materia))
+        asignacion.estado_actual = reg.estado if reg else 'presente'
+        asignacion.obs_actual = reg.observaciones if reg else ''
+
     return render(request, 'paneles/asistencia.html', {
         'asignaciones': asignaciones,
         'cantidad_alumnos': asignaciones.count(),
+        'fecha_seleccionada': fecha_seleccionada,
+        'ya_registrada': registros_fecha.exists(),
     })
 
 
@@ -269,13 +326,38 @@ def panel_gestion(request):
 
 @login_required
 def asistencias_alumnos(request):
-    mis_reportes = Reporte.objects.filter(alumno=request.user).select_related('docente').order_by('-fecha')
-    return render(request, 'paneles/asistencias_alumnos.html', {'mis_reportes': mis_reportes})
+    mis_asistencias = Asistencia.objects.filter(
+        alumno=request.user
+    ).select_related('docente').order_by('-fecha')
+
+    mis_reportes = Reporte.objects.filter(
+        alumno=request.user,
+        tipo='asistencia'
+    ).select_related('docente').order_by('-fecha')
+
+    stats = mis_asistencias.aggregate(
+        total=Count('id'),
+        presentes=Count('id', filter=Q(estado='presente')),
+        faltas=Count('id', filter=Q(estado='falta')),
+        retardos=Count('id', filter=Q(estado='retardo')),
+        justificados=Count('id', filter=Q(estado='justificado')),
+    )
+
+    porcentaje_asistencia = 100
+    if stats['total'] > 0:
+        validas = stats['presentes'] + stats['justificados']
+        porcentaje_asistencia = round((validas / stats['total']) * 100, 1)
+
+    return render(request, 'paneles/asistencias_alumnos.html', {
+        'mis_asistencias': mis_asistencias,
+        'mis_reportes': mis_reportes,
+        'stats': stats,
+        'porcentaje_asistencia': porcentaje_asistencia,
+    })
 
 
 @login_required
 def panel_reportes(request):
-    # Si entra un alumno, ve solo sus reportes; si entra admin, ve todos
     rol = getattr(getattr(request.user, 'perfil', None), 'rol', 'alumno')
     if rol == 'admin':
         reportes = Reporte.objects.select_related('alumno', 'docente').order_by('-fecha')
