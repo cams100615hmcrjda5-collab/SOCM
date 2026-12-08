@@ -4,7 +4,7 @@ from django.contrib.auth.models import User
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
 from .forms import RegistroForm, LoginCorreoForm
-from .models import Perfil, AsignacionAlumno, Reporte
+from .models import Perfil, AsignacionAlumno, Reporte, Calificacion
 
 
 def bienvenida(request):
@@ -77,8 +77,19 @@ def logout_view(request):
 @login_required
 def panel_alumno(request):
     mis_reportes = Reporte.objects.filter(alumno=request.user).select_related('docente').order_by('-fecha')
+    mis_calificaciones = Calificacion.objects.filter(alumno=request.user).select_related('docente').order_by('-fecha')
+
+    promedio_alumno = None
+    if mis_calificaciones.exists():
+        promedio_alumno = round(
+            sum(float(c.puntaje) for c in mis_calificaciones) / mis_calificaciones.count(),
+            2
+        )
+
     context = {
         'mis_reportes': mis_reportes,
+        'mis_calificaciones': mis_calificaciones,
+        'promedio_alumno': promedio_alumno,
     }
     return render(request, 'paneles/alumnos.html', context)
 
@@ -89,30 +100,70 @@ def panel_docente(request):
 
     if request.method == 'POST':
         alumno_id = request.POST.get('alumno_id')
-        tipo = request.POST.get('tipo', 'conducta')
-        motivo = request.POST.get('motivo', '').strip()
-        descripcion = request.POST.get('descripcion', '').strip()
-
         asignacion_valida = asignaciones.filter(alumno_id=alumno_id).first()
+
         if not asignacion_valida:
-            messages.error(request, "Solo puedes crear reportes para tus alumnos asignados.")
-        elif not motivo:
-            messages.error(request, "El motivo del reporte es obligatorio.")
-        else:
-            Reporte.objects.create(
-                alumno=asignacion_valida.alumno,
-                docente=request.user,
-                tipo=tipo,
-                motivo=motivo,
-                descripcion=descripcion
-            )
-            messages.success(request, "Reporte registrado correctamente.")
+            messages.error(request, "Solo puedes registrar datos para tus alumnos asignados.")
             return redirect('panel_docente')
 
+        # Si el formulario envía calificación (puntaje)
+        if 'puntaje' in request.POST:
+            parcial = request.POST.get('parcial', 'Parcial 1').strip() or 'Parcial 1'
+            puntaje_texto = request.POST.get('puntaje', '').strip()
+            observaciones = request.POST.get('observaciones', '').strip()
+
+            try:
+                puntaje = float(puntaje_texto)
+                if puntaje < 0 or puntaje > 10:
+                    messages.error(request, "La calificación debe estar entre 0 y 10.")
+                else:
+                    Calificacion.objects.create(
+                        docente=request.user,
+                        alumno=asignacion_valida.alumno,
+                        materia=asignacion_valida.materia,
+                        parcial=parcial,
+                        puntaje=puntaje,
+                        observaciones=observaciones
+                    )
+                    messages.success(request, "Calificación guardada correctamente.")
+                    return redirect('panel_docente')
+            except ValueError:
+                messages.error(request, "Ingresa un número válido para la calificación.")
+
+        # Si el formulario envía reporte
+        else:
+            tipo = request.POST.get('tipo', 'conducta')
+            motivo = request.POST.get('motivo', '').strip()
+            descripcion = request.POST.get('descripcion', '').strip()
+
+            if not motivo:
+                messages.error(request, "El motivo del reporte es obligatorio.")
+            else:
+                Reporte.objects.create(
+                    alumno=asignacion_valida.alumno,
+                    docente=request.user,
+                    tipo=tipo,
+                    motivo=motivo,
+                    descripcion=descripcion
+                )
+                messages.success(request, "Reporte registrado correctamente.")
+                return redirect('panel_docente')
+
+    calificaciones_docente = Calificacion.objects.filter(docente=request.user).select_related('alumno').order_by('-fecha')
     mis_reportes = Reporte.objects.filter(docente=request.user).select_related('alumno').order_by('-fecha')
+
+    promedio_general = None
+    if calificaciones_docente.exists():
+        promedio_general = round(
+            sum(float(c.puntaje) for c in calificaciones_docente) / calificaciones_docente.count(),
+            2
+        )
+
     context = {
         'asignaciones': asignaciones,
         'cantidad_alumnos': asignaciones.count(),
+        'calificaciones_docente': calificaciones_docente,
+        'promedio_general': promedio_general,
         'mis_reportes': mis_reportes,
     }
     return render(request, 'paneles/docentes.html', context)

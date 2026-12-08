@@ -58,3 +58,25 @@ class Reporte(models.Model):
     def __str__(self):
         alumno_nombre = self.alumno.first_name or self.alumno.username
         return f"Reporte #{self.id} - {alumno_nombre}: {self.motivo}"
+class Calificacion(models.Model):
+    docente = models.ForeignKey(
+        User,
+        on_delete=models.CASCADE,
+        related_name='calificaciones_docente'
+    )
+    alumno = models.ForeignKey(
+        User,
+        on_delete=models.CASCADE,
+        related_name='calificaciones_alumno'
+    )
+    materia = models.CharField(max_length=120)
+    parcial = models.CharField(max_length=50, default='Parcial 1')
+    puntaje = models.DecimalField(max_digits=4, decimal_places=2)
+    observaciones = models.TextField(blank=True, null=True)
+    fecha = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ['-fecha']
+
+    def __str__(self):
+        return f"{self.alumno.username} - {self.materia}: {self.puntaje}"
