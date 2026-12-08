@@ -4,150 +4,231 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Panel del Alumnos - SOCM</title>
+    <title>Panel del Alumno - SOCM</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{% static 'styles.css' %}">
 
     <style>
-        :root {
-            --bs-navy: #0F2E4D;
-            --bs-navy-dark: #081B2E;
-            --bs-teal: #3B7A77;
-            --bs-teal-light: #699896;
-            --bs-teal-hover: #2C5E5B;
-            --bs-slate-blue: #96AFC4;
-            --bs-sidebar-bg: #C5D0D8;
-            --bs-header-gray: #C7D0D8;
-            --bs-bg-ice: #EEF6FA;
-            --bs-border-color: #D5E1EB;
-        }
-
         body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-            background-color: #FFFFFF;
-            color: var(--bs-navy);
-            overflow-x: hidden;
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #ffffff;
+            color: #0F2E4D;
+            margin: 0;
         }
-
         .sidebar {
-            background-color: var(--bs-sidebar-bg);
+            background-color: #C5D0D8;
             min-height: 100vh;
-            width: 240px;
+            width: 230px;
             flex-shrink: 0;
         }
 
         .logo-box {
-            background-color: #FFFFFF;
+            background-color: #ffffff;
             padding: 15px;
             text-align: center;
-            border-bottom: 1px solid var(--bs-border-color);
+            border-bottom: 1px solid #ccc;
         }
-
-        .nav-pill-custom {
-            background-color: var(--bs-teal);
-            color: #FFFFFF;
-            font-weight: 600;
-            font-size: 1.25rem;
+        .boton-menu {
+            background-color: #3B7A77;
+            color: white;
+            font-weight: bold;
+            font-size: 18px;
             border-radius: 0 50px 50px 0;
-            padding: 18px 25px;
+            padding: 15px 20px;
             margin-right: 15px;
             margin-bottom: 20px;
             display: block;
             text-decoration: none;
             text-align: center;
-            transition: all 0.2s ease-in-out;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+            border: none;
+            width: 90%;
+            cursor: pointer;
         }
 
-        .nav-pill-custom:hover {
-            background-color: var(--bs-teal-hover);
-            color: #FFFFFF;
-            transform: translateX(4px);
+        .boton-menu:hover {
+            background-color: #2C5E5B;
+            color: white;
         }
 
-        .nav-pill-custom.active {
-            background-color: var(--bs-teal-light);
+        .boton-menu.activo {
+            background-color: #699896;
             color: #1E293B;
-            font-weight: 700;
         }
-
-        .top-pill {
-            background-color: var(--bs-slate-blue);
+        .pill-arriba {
+            background-color: #96AFC4;
             color: #0F172A;
-            font-weight: 700;
+            font-weight: bold;
             border-radius: 50px;
-            padding: 14px 32px;
-            display: inline-block;
-            font-size: 1rem;
-        }
-
-        .dashboard-container {
-            background-color: var(--bs-bg-ice);
-            border-radius: 25px;
-            overflow: hidden;
-            box-shadow: 0 4px 12px rgba(15, 46, 77, 0.05);
-        }
-
-        .dashboard-header {
-            background-color: var(--bs-header-gray);
-            padding: 14px 25px;
-            font-weight: 700;
-            color: #0F172A;
-            font-size: 1.05rem;
-        }
-
-        .kpi-pill {
-            background-color: var(--bs-slate-blue);
-            border-radius: 50px;
-            padding: 10px 22px;
-            color: #0F172A;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            min-width: 175px;
-        }
-
-        .kpi-pill-title {
-            font-size: 0.78rem;
-            font-weight: 700;
-            margin-bottom: 2px;
+            padding: 10px 25px;
+            font-size: 14px;
             text-align: center;
         }
-
-        .kpi-pill-value {
-            font-size: 1rem;
-            font-weight: 700;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
+        .caja-contenido {
+            background-color: #EEF6FA;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid #d5e1eb;
+            min-height: 350px;
         }
 
-        .chart-card {
-            background-color: #FFFFFF;
-            border-radius: 16px;
-            padding: 22px;
-            border: 1px solid #E2E8F0;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.03);
-            height: 100%;
+        .barra-titulo-gris {
+            background-color: #C7D0D8;
+            padding: 12px 20px;
+            font-weight: bold;
+            color: #0F172A;
+            font-size: 16px;
+        }
+        .barra-fondo {
+            background-color: #e0e0e0;
+            border-radius: 20px;
+            height: 12px;
+            width: 100%;
+            margin-top: 5px;
         }
 
-        .day-row {
-            background-color: #F8FAFC;
-            border-radius: 10px;
-            padding: 10px 15px;
-            margin-bottom: 10px;
+        .barra-morada {
+            background-color: #5438DC;
+            height: 12px;
+            border-radius: 20px;
         }
     </style>
-
 </head>
 <body>
 
+<div class="d-flex">
+    <aside class="sidebar d-flex flex-column">
+        <div class="logo-box mb-4">
+            <h1 class="fw-bold m-0" style="color: #0F2E4D;">
+                S<span style="color: #3B7A77;"><i class="bi bi-graph-up-arrow fs-4"></i></span>CM
+            </h1>
+        </div>
+
+        <nav class="mt-2">
+            <button onclick="mostrarSeccion('calificaciones', this)" class="boton-menu activo">calificaciones</button>
+            <button onclick="mostrarSeccion('asistencia', this)" class="boton-menu">Estatus de<br>asistencia</button>
+            <button onclick="mostrarSeccion('reportes', this)" class="boton-menu">reportes<br>registrados</button>
+        </nav>
+        
+       <div class="mt-auto p-3 text-center">
+            <a href="{% url 'logout' %}" class="btn btn-sm btn-outline-dark rounded-pill px-3">
+                <i class="bi bi-box-arrow-left me-1"></i> Salir
+            </a>
+        </div>
+    </aside>
+    <main class="flex-grow-1 p-4">
+        <div class="d-flex flex-wrap gap-3 mb-4">
+            <div class="pill-arriba d-flex align-items-center">Panel del Alumno/Tutor</div>
+            <div class="pill-arriba">
+                Alumno: Juan Antonio Palma<br>Bernal
+            </div>
+        </div>
+        <div id="seccion-calificaciones" class="caja-contenido pb-4">
+            <div class="table-responsive">
+                <table class="table table-borderless mb-0">
+                    <thead style="background-color: #C7D0D8;">
+                        <tr>
+                            <th class="ps-4 py-3">Materias</th>
+                            <th class="text-center py-3">P1</th>
+                            <th class="text-center py-3">P2</th>
+                            <th class="text-center py-3">P3</th>
+                            <th class="text-center py-3">Promedio final</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="ps-4 pt-4">Matematicas</td>
+                            <td class="text-center pt-4">6.0</td>
+                            <td class="text-center pt-4">5.5</td>
+                            <td class="text-center pt-4">6.0</td>
+                            <td class="text-center pt-4">5.8</td>
+                        </tr>
+                        <tr>
+                            <td class="ps-4 pt-3">Programacion</td>
+                            <td class="text-center pt-3">6.0</td>
+                            <td class="text-center pt-3">5.5</td>
+                            <td class="text-center pt-3">6.0</td>
+                            <td class="text-center pt-3">5.8</td>
+                        </tr>
+                        <tr>
+                            <td class="ps-4 pt-3">lengua y comunicacion</td>
+                            <td class="text-center pt-3">6.0</td>
+                            <td class="text-center pt-3">5.5</td>
+                            <td class="text-center pt-3">6.0</td>
+                            <td class="text-center pt-3">5.8</td>
+                        </tr>
+                        <tr>
+                            <td class="ps-4 pt-3">orientacion</td>
+                            <td class="text-center pt-3">6.0</td>
+                            <td class="text-center pt-3">5.5</td>
+                            <td class="text-center pt-3">6.0</td>
+                            <td class="text-center pt-3">5.8</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <div id="seccion-asistencia" class="caja-contenido pb-4" style="display: none;">
+            <div class="barra-titulo-gris">
+                Asistencias
+            </div>
+            <div class="p-4 bg-white h-100">
+                <p class="fw-bold mb-4">Indicadores de Asistencia Mensual</p>
+                <div class="mb-4" style="max-width: 600px;">
+                    <div class="d-flex justify-content-between small">
+                        <span>Semana 1</span>
+                        <span>94%</span>
+                    </div>
+                    <div class="barra-fondo">
+                        <div class="barra-morada" style="width: 94%;"></div>
+                    </div>
+                </div>
+                <div class="mb-4" style="max-width: 600px;">
+                    <div class="d-flex justify-content-between small">
+                        <span>Semana 2</span>
+                        <span>91%</span>
+                    </div>
+                    <div class="barra-fondo">
+                        <div class="barra-morada" style="width: 91%;"></div>
+                    </div>
+                </div>
+                <div class="mb-4" style="max-width: 600px;">
+                    <div class="d-flex justify-content-between small">
+                        <span>Semana 3</span>
+                        <span>89%</span>
+                    </div>
+                    <div class="barra-fondo">
+                        <div class="barra-morada" style="width: 89%;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div id="seccion-reportes" class="caja-contenido pb-4" style="display: none;">
+            <div class="barra-titulo-gris">
+                reportes del alumno
+            </div>
+            <div class="p-4 bg-white" style="min-height: 280px;">
+            </div>
+        </div>
 
     </main>
 </div>
+<script>
+    function mostrarSeccion(seccion, botonClickeado) {
+        document.getElementById('seccion-calificaciones').style.display = 'none';
+        document.getElementById('seccion-asistencia').style.display = 'none';
+        document.getElementById('seccion-reportes').style.display = 'none';
+        
+        document.getElementById('seccion-' + seccion).style.display = 'block';
+
+        let botones = document.querySelectorAll('.boton-menu');
+        botones.forEach(function(btn) {
+            btn.classList.remove('activo');
+        });
+
+        botonClickeado.classList.add('activo');
+    }
+</script>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>

@@ -146,8 +146,7 @@
 <body>
 
 <div class="d-flex">
-    <!-- BARRA LATERAL -->
-    <aside class="sidebar d-flex flex-column">
+     <aside class="sidebar d-flex flex-column">
         <div class="logo-box mb-4">
             <div class="fw-bolder fs-1 tracking-tight" style="color: var(--bs-navy); letter-spacing: -2px;">
                 S<span style="color: var(--bs-teal);"><i class="bi bi-graph-up-arrow fs-3"></i></span>CM
@@ -166,23 +165,17 @@
             </a>
         </div>
     </aside>
-
-    <!-- CONTENIDO PRINCIPAL -->
     <main class="flex-grow-1 p-4">
-        <!-- Encabezados Superiores -->
         <div class="d-flex flex-wrap gap-3 mb-4">
             <div class="top-pill">Panel del Administrador</div>
             <div class="top-pill">Gestión del Plantel Toluca</div>
         </div>
-
-        <!-- Caja Principal de Métricas -->
         <div class="dashboard-container pb-4">
             <div class="dashboard-header">
                 Métricas del sistema
             </div>
 
             <div class="p-4">
-                <!-- Fila de 4 Indicadores (KPIs) -->
                 <div class="d-flex flex-wrap gap-3 mb-4">
                     <div class="kpi-pill">
                         <span class="kpi-pill-title">Matrícula activa</span>
@@ -216,18 +209,13 @@
                         </div>
                     </div>
                 </div>
-
-                <!-- Fila de Gráficas -->
                 <div class="row g-4 mt-1">
-                    <!-- Gráfica Izquierda: Reprobación -->
                     <div class="col-lg-6">
                         <div class="chart-card">
                             <div class="d-flex justify-content-between align-items-center mb-4">
                                 <h6 class="fw-bold mb-0 text-dark">Materias con Mayor Índice de Reprobación</h6>
                                 <small class="text-muted fw-medium">Parcial Actual</small>
                             </div>
-
-                            <!-- Materia 1 -->
                             <div class="mb-3">
                                 <div class="d-flex justify-content-between small fw-semibold mb-1">
                                     <span>Matemáticas IV (Álgebra Avanzada)</span>
@@ -237,8 +225,6 @@
                                     <div class="progress-bar bg-danger rounded-pill" style="width: 22%"></div>
                                 </div>
                             </div>
-
-                            <!-- Materia 2 -->
                             <div class="mb-3">
                                 <div class="d-flex justify-content-between small fw-semibold mb-1">
                                     <span>Física II (Mecánica y Fluidos)</span>
@@ -248,8 +234,6 @@
                                     <div class="progress-bar bg-warning rounded-pill" style="width: 18%"></div>
                                 </div>
                             </div>
-
-                            <!-- Materia 3 -->
                             <div class="mb-3">
                                 <div class="d-flex justify-content-between small fw-semibold mb-1">
                                     <span>Química Orgánica</span>
@@ -259,8 +243,6 @@
                                     <div class="progress-bar bg-warning rounded-pill" style="width: 14%"></div>
                                 </div>
                             </div>
-
-                            <!-- Materia 4 -->
                             <div>
                                 <div class="d-flex justify-content-between small fw-semibold mb-1">
                                     <span>Historia Universal</span>
@@ -272,8 +254,6 @@
                             </div>
                         </div>
                     </div>
-
-                    <!-- Gráfica Derecha: Asistencia Semanal -->
                     <div class="col-lg-6">
                         <div class="chart-card">
                             <div class="d-flex justify-content-between align-items-center mb-3">
@@ -282,8 +262,6 @@
                                     <i class="bi bi-graph-up-arrow me-1"></i>Estable
                                 </span>
                             </div>
-
-                            <!-- Lunes -->
                             <div class="day-row d-flex align-items-center justify-content-between">
                                 <span class="small fw-medium text-secondary" style="width: 90px;">Lunes</span>
                                 <span class="small fw-bold me-3">94.2%</span>
@@ -291,8 +269,6 @@
                                     <div class="progress-bar bg-primary rounded-pill" style="width: 94.2%"></div>
                                 </div>
                             </div>
-
-                            <!-- Martes -->
                             <div class="day-row d-flex align-items-center justify-content-between">
                                 <span class="small fw-medium text-secondary" style="width: 90px;">Martes</span>
                                 <span class="small fw-bold me-3">92.8%</span>
@@ -300,8 +276,6 @@
                                     <div class="progress-bar bg-primary rounded-pill" style="width: 92.8%"></div>
                                 </div>
                             </div>
-
-                            <!-- Miércoles -->
                             <div class="day-row d-flex align-items-center justify-content-between">
                                 <span class="small fw-medium text-secondary" style="width: 90px;">Miércoles</span>
                                 <span class="small fw-bold me-3">93.5%</span>
@@ -309,8 +283,6 @@
                                     <div class="progress-bar bg-primary rounded-pill" style="width: 93.5%"></div>
                                 </div>
                             </div>
-
-                            <!-- Jueves -->
                             <div class="day-row d-flex align-items-center justify-content-between">
                                 <span class="small fw-medium text-secondary" style="width: 90px;">Jueves</span>
                                 <span class="small fw-bold me-3">89.1%</span>
@@ -318,8 +290,6 @@
                                     <div class="progress-bar bg-primary rounded-pill" style="width: 89.1%"></div>
                                 </div>
                             </div>
-
-                            <!-- Viernes -->
                             <div class="day-row d-flex align-items-center justify-content-between mb-0">
                                 <span class="small fw-medium text-secondary" style="width: 90px;">Viernes</span>
                                 <span class="small fw-bold me-3">85.0%</span>

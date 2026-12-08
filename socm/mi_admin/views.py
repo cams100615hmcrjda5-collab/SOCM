@@ -86,3 +86,9 @@ def panel_alertas(request):
 @login_required
 def panel_gestion(request):
     return render(request, 'paneles/gestion.html')
+@login_required
+def asistencias_alumnos(request):
+    return render(request, 'paneles/asistencias_alumnos.html')
+@login_required
+def panel_reportes(request):
+    return render(request, 'paneles/reportes.html')

@@ -13,3 +13,4 @@ class Perfil(models.Model):
 
     def __str__(self):
         return f"{self.user.first_name} ({self.get_rol_display()})"
+
