@@ -52,6 +52,9 @@ MIDDLEWARE = [
 
 ROOT_URLCONF = 'socm.urls'
 
+LOGIN_REDIRECT_URL = 'inicio'   # Ajusta este 'name' a la ruta que quieras tras iniciar sesión
+LOGOUT_REDIRECT_URL = 'login'
+
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
