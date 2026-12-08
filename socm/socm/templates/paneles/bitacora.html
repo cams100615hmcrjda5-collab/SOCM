@@ -4,10 +4,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bitacoras - SOCM</title>
+    <title>Bitácoras - SOCM</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{% static 'styles.css' %}">
 
     <style>
@@ -106,7 +106,7 @@
             display: flex;
             flex-direction: column;
             justify-content: center;
-            min-width: 175px;
+            min-width: 185px;
         }
 
         .kpi-pill-title {
@@ -134,18 +134,39 @@
             height: 100%;
         }
 
-        .day-row {
-            background-color: #F8FAFC;
-            border-radius: 10px;
-            padding: 10px 15px;
-            margin-bottom: 10px;
+        .btn-teal {
+            background-color: var(--bs-teal);
+            color: #FFFFFF;
+            font-weight: 600;
+            border: none;
+        }
+
+        .btn-teal:hover {
+            background-color: var(--bs-teal-hover);
+            color: #FFFFFF;
+        }
+
+        @media (max-width: 767.98px) {
+            .layout-wrapper {
+                flex-direction: column;
+            }
+            .sidebar {
+                width: 100%;
+                min-height: auto;
+            }
+            .nav-pill-custom {
+                border-radius: 50px;
+                margin-right: 0;
+                padding: 12px 18px;
+                font-size: 1rem;
+            }
         }
     </style>
-
 </head>
 <body>
 
-<div class="d-flex">
+<div class="d-flex layout-wrapper">
+    <!-- BARRA LATERAL -->
     <aside class="sidebar d-flex flex-column">
         <div class="logo-box mb-4">
             <div class="fw-bolder fs-1 tracking-tight" style="color: var(--bs-navy); letter-spacing: -2px;">
@@ -153,34 +174,181 @@
             </div>
         </div>
 
-        <nav class="mt-2">
-            <a href="{% url 'panel_docente' %}" class="nav-pill-custom active">Calificaciones</a>
+        <nav class="mt-2 px-2 px-md-0">
+            <a href="{% url 'panel_docente' %}" class="nav-pill-custom">Calificaciones</a>
             <a href="{% url 'panel_asistencia' %}" class="nav-pill-custom">Asistencias</a>
-            <a href="{% url 'panel_bitacora' %}" class="nav-pill-custom">Bitacora<br>actitudinal</a>
+            <a href="{% url 'panel_bitacora' %}" class="nav-pill-custom active">Bitácora<br>actitudinal</a>
         </nav>
-        
+
         <div class="mt-auto p-3 text-center">
             <a href="{% url 'logout' %}" class="btn btn-sm btn-outline-dark rounded-pill px-3">
                 <i class="bi bi-box-arrow-left me-1"></i> Salir
             </a>
         </div>
     </aside>
-    <main class="flex-grow-1 p-4">
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="flex-grow-1 p-3 p-md-4">
         <div class="d-flex flex-wrap gap-3 mb-4">
             <div class="top-pill">Panel del Docente</div>
             <div class="top-pill">Gestión del Plantel Toluca</div>
         </div>
+
         <div class="dashboard-container pb-4">
-            <div class="dashboard-header">
-                Bitacoras actitudinales
+            <div class="dashboard-header d-flex justify-content-between align-items-center">
+                <span>Bitácoras actitudinales — {{ request.user.first_name|default:request.user.username }}</span>
+                <span class="badge bg-dark rounded-pill">Rol Docente</span>
+            </div>
+
+            <div class="p-3 p-md-4">
+                {% if messages %}
+                    {% for message in messages %}
+                        <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                            {{ message }}
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                    {% endfor %}
+                {% endif %}
+
+                <!-- KPIs del Docente -->
+                <div class="d-flex flex-wrap gap-3 mb-4">
+                    <div class="kpi-pill">
+                        <span class="kpi-pill-title">Mis alumnos asignados</span>
+                        <div class="kpi-pill-value">
+                            <i class="bi bi-people-fill fs-5"></i>
+                            <span>{{ cantidad_alumnos }} Alumnos</span>
+                        </div>
+                    </div>
+
+                    <div class="kpi-pill">
+                        <span class="kpi-pill-title">Reportes emitidos</span>
+                        <div class="kpi-pill-value">
+                            <i class="bi bi-journal-text fs-5"></i>
+                            <span>{{ mis_reportes|length }} Reportes</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row g-4">
+                    <!-- Columna Izquierda: Alumnos asignados + Formulario de reporte -->
+                    <div class="col-lg-6">
+                        <div class="chart-card">
+                            <h6 class="fw-bold mb-3 text-dark">
+                                <i class="bi bi-person-check-fill me-1 text-success"></i>
+                                Alumnos asignados a tu cargo
+                            </h6>
+
+                            <div class="table-responsive mb-4">
+                                <table class="table table-sm align-middle mb-0">
+                                    <thead class="table-light">
+                                        <tr>
+                                            <th>Alumno</th>
+                                            <th>Materia</th>
+                                            <th>Grupo</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {% for asig in asignaciones %}
+                                            <tr>
+                                                <td class="fw-semibold">{{ asig.alumno.first_name|default:asig.alumno.username }}</td>
+                                                <td>{{ asig.materia }}</td>
+                                                <td>{{ asig.alumno.perfil.grupo|default:"Sin grupo" }}</td>
+                                            </tr>
+                                        {% empty %}
+                                            <tr>
+                                                <td colspan="3" class="text-center text-muted py-3">
+                                                    Aún no tienes alumnos asignados.
+                                                </td>
+                                            </tr>
+                                        {% endfor %}
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <hr>
+
+                            <h6 class="fw-bold mb-3 text-dark">
+                                <i class="bi bi-exclamation-circle me-1 text-danger"></i>
+                                Levantar reporte a alumno asignado
+                            </h6>
+
+                            <form method="post">
+                                {% csrf_token %}
+                                <div class="mb-3">
+                                    <label class="form-label small fw-semibold">Alumno asignado</label>
+                                    <select name="alumno_id" class="form-select" required {% if not asignaciones %}disabled{% endif %}>
+                                        <option value="">Selecciona un alumno...</option>
+                                        {% for asig in asignaciones %}
+                                            <option value="{{ asig.alumno.id }}">
+                                                {{ asig.alumno.first_name|default:asig.alumno.username }} ({{ asig.materia }})
+                                            </option>
+                                        {% endfor %}
+                                    </select>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="form-label small fw-semibold">Tipo de reporte</label>
+                                    <select name="tipo" class="form-select">
+                                        <option value="conducta">Bitácora Actitudinal</option>
+                                        <option value="academico">Riesgo Académico</option>
+                                        <option value="asistencia">Asistencia / Retardos</option>
+                                    </select>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="form-label small fw-semibold">Motivo</label>
+                                    <input type="text" name="motivo" class="form-control" placeholder="Ej. Inasistencias o bajo desempeño" required {% if not asignaciones %}disabled{% endif %}>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="form-label small fw-semibold">Descripción / Observaciones</label>
+                                    <textarea name="descripcion" class="form-control" rows="3" placeholder="Detalles del seguimiento..." {% if not asignaciones %}disabled{% endif %}></textarea>
+                                </div>
+
+                                <button type="submit" class="btn btn-teal rounded-pill px-4" {% if not asignaciones %}disabled{% endif %}>
+                                    <i class="bi bi-send me-1"></i> Enviar reporte
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Columna Derecha: Reportes creados por el docente -->
+                    <div class="col-lg-6">
+                        <div class="chart-card">
+                            <h6 class="fw-bold mb-3 text-dark">
+                                <i class="bi bi-clock-history me-1 text-primary"></i>
+                                Reportes registrados por ti
+                            </h6>
+
+                            {% for rep in mis_reportes %}
+                                <div class="border rounded-3 p-3 mb-3 bg-light">
+                                    <div class="d-flex justify-content-between align-items-start gap-2">
+                                        <div>
+                                            <div class="fw-bold text-dark">
+                                                {{ rep.alumno.first_name|default:rep.alumno.username }}
+                                            </div>
+                                            <div class="small fw-semibold text-danger">{{ rep.motivo }}</div>
+                                        </div>
+                                        <span class="badge bg-secondary rounded-pill">{{ rep.get_tipo_display }}</span>
+                                    </div>
+                                    {% if rep.descripcion %}
+                                        <p class="small text-muted mt-2 mb-1">{{ rep.descripcion }}</p>
+                                    {% endif %}
+                                    <div class="small text-secondary">
+                                        <i class="bi bi-calendar3 me-1"></i>{{ rep.fecha|date:"d/m/Y H:i" }}
+                                    </div>
+                                </div>
+                            {% empty %}
+                                <p class="text-muted text-center py-4 mb-0">
+                                    Todavía no has levantado reportes.
+                                </p>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
-
-        
     </main>
-
-
-    
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
