@@ -1,3 +1,4 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -143,8 +144,7 @@
 <body>
 
 <div class="d-flex">
-    <!-- BARRA LATERAL -->
-    <aside class="sidebar d-flex flex-column">
+   <aside class="sidebar d-flex flex-column">
         <div class="logo-box mb-4">
             <div class="fw-bolder fs-1 tracking-tight" style="color: var(--bs-navy); letter-spacing: -2px;">
                 S<span style="color: var(--bs-teal);"><i class="bi bi-graph-up-arrow fs-3"></i></span>CM
@@ -152,13 +152,13 @@
         </div>
 
         <nav class="mt-2">
-            <a href="administrador.html" class="nav-pill-custom">Panel</a>
-            <a href="alertas.html" class="nav-pill-custom">Alertas<br>tempranas</a>
-            <a href="gestion.html" class="nav-pill-custom active">Gestión</a>
+            <a href="{% url 'panel_admin' %}" class="nav-pill-custom active">Panel</a>
+            <a href="{% url 'panel_alertas' %}" class="nav-pill-custom">Alertas<br>tempranas</a>
+            <a href="{% url 'panel_gestion' %}" class="nav-pill-custom">Gestión</a>
         </nav>
-
+        
         <div class="mt-auto p-3 text-center">
-            <a href="index.html" class="btn btn-sm btn-outline-dark rounded-pill px-3">
+            <a href="{% url 'logout' %}" class="btn btn-sm btn-outline-dark rounded-pill px-3">
                 <i class="bi bi-box-arrow-left me-1"></i> Salir
             </a>
         </div>

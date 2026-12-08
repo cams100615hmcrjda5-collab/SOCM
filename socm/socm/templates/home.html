@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+
+{% block title %}SOCM - Bienvenida{% endblock %}
+
+{% block extra_css %}
+<style>
+    .socm-home {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 20px 12px;
+    }
+    .socm-logo-grande {
+        width: clamp(170px, 42vw, 250px);
+        height: auto;
+        margin-bottom: 12px;
+    }
+    .socm-subtitulo {
+        font-weight: bold;
+        letter-spacing: 0.5px;
+        font-size: clamp(0.85rem, 2.2vw, 1.05rem);
+        margin-bottom: 32px;
+        max-width: 620px;
+    }
+    .btn-comenzar {
+        background-color: #96b4c4;
+        color: #167c72;
+        text-decoration: none;
+        font-size: clamp(1.05rem, 3vw, 1.35rem);
+        padding: 13px clamp(32px, 8vw, 56px);
+        border-radius: 25px;
+        font-weight: 500;
+        display: inline-block;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="socm-home">
+    <svg class="socm-logo-grande" viewBox="0 0 220 80" aria-label="SOCM">
+        <text x="4" y="58" font-family="Arial, sans-serif" font-weight="900" font-size="54" fill="#0b3954">S</text>
+        <circle cx="84" cy="40" r="23" fill="none" stroke="#167c72" stroke-width="8"/>
+        <polyline points="73,47 81,39 87,44 96,33" fill="none" stroke="#0b3954" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <polyline points="90,33 96,33 96,39" fill="none" stroke="#0b3954" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="113" y="58" font-family="Arial, sans-serif" font-weight="900" font-size="54" fill="#0b3954">CM</text>
+    </svg>
+
+    <div class="socm-subtitulo">SISTEMA DE OPTIMIZACION DEL COMPORTAMIENTO Y MEJORA</div>
+    <a href="{% url 'login' %}" class="btn-comenzar">COMENZAR</a>
+</div>
+{% endblock %}

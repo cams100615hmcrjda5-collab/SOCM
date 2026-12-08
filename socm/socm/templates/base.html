@@ -1,1 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}SOCM{% endblock %}</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #eef6f8;
+            color: #0b3954;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+        }
+        /* Franjas diagonales a pantalla completa en login y registro */
+        body.socm-fondo-auth {
+            background: linear-gradient(
+                105deg,
+                #2d7d74 0%,
+                #2d7d74 14%,
+                #eef6f8 14%,
+                #eef6f8 92%,
+                #96b4c4 92%,
+                #96b4c4 100%
+            );
+        }
+        .socm-topbar {
+            padding: 16px 28px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .socm-nav-derecha {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            font-size: 0.95rem;
+        }
+        .socm-nav-derecha a {
+            color: #0b3954;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .socm-contenedor {
+            flex: 1;
+            width: 100%;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 10px 20px 30px;
+            display: flex;
+            flex-direction: column;
+        }
+        @media (max-width: 600px) {
+            body.socm-fondo-auth {
+                background: linear-gradient(
+                    108deg,
+                    #2d7d74 0%,
+                    #2d7d74 8%,
+                    #eef6f8 8%,
+                    #eef6f8 95%,
+                    #96b4c4 95%,
+                    #96b4c4 100%
+                );
+            }
+            .socm-topbar {
+                padding: 12px 16px;
+            }
+            .socm-contenedor {
+                padding: 8px 14px 24px;
+            }
+        }
+    </style>
+    {% block extra_css %}{% endblock %}
+</head>
+<body class="{% block body_class %}{% endblock %}">
+    <header class="socm-topbar">
+        <a href="{% url 'bienvenida' %}" aria-label="Inicio SOCM">
+            <svg width="95" height="36" viewBox="0 0 220 80">
+                <text x="4" y="58" font-family="Arial, sans-serif" font-weight="900" font-size="54" fill="#0b3954">S</text>
+                <circle cx="84" cy="40" r="23" fill="none" stroke="#167c72" stroke-width="8"/>
+                <polyline points="73,47 81,39 87,44 96,33" fill="none" stroke="#0b3954" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <polyline points="90,33 96,33 96,39" fill="none" stroke="#0b3954" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <text x="113" y="58" font-family="Arial, sans-serif" font-weight="900" font-size="54" fill="#0b3954">CM</text>
+            </svg>
+        </a>
 
+        {% if user.is_authenticated %}
+            <div class="socm-nav-derecha">
+                <span>Hola, {{ user.first_name|default:user.username }}</span>
+                <a href="{% url 'logout' %}">Cerrar sesión</a>
+            </div>
+        {% endif %}
+    </header>
+
+    <main class="socm-contenedor">
+        {% block content %}
+        {% endblock %}
+    </main>
+</body>
+</html>

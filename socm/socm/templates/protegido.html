@@ -1,0 +1,8 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div style="text-align: center; padding: 36px 16px; color: #0b3954;">
+    <h2>Contenido solo para usuarios autenticados</h2>
+    <p>Bienvenido a SOCM, {{ user.first_name|default:user.username }}.</p>
+</div>
+{% endblock %}

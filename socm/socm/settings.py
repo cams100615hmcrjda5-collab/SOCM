@@ -58,7 +58,7 @@ LOGOUT_REDIRECT_URL = 'login'
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [BASE_DIR / 'templates'],
+        'DIRS': [BASE_DIR / 'socm' / 'templates'],
         'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [

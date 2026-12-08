@@ -46,7 +46,6 @@ def login_view(request):
 
             if user is not None:
                 login(request, user)
-                # Redirección según el rol guardado en Perfil
                 rol = getattr(getattr(user, 'perfil', None), 'rol', 'alumno')
                 if rol == 'admin':
                     return redirect('panel_admin')
@@ -65,12 +64,25 @@ def logout_view(request):
 
 @login_required
 def panel_alumno(request):
-    return render(request, 'paneles/Alumnos.html')
+    return render(request, 'paneles/alumnos.html')
 
 @login_required
 def panel_docente(request):
     return render(request, 'paneles/docentes.html')
+@login_required
+def panel_asistencia(request):
+    return render(request, 'paneles/asistencia.html')
+@login_required
+def panel_bitacora(request):
+    return render(request, 'paneles/bitacora.html')
 
 @login_required
 def panel_admin(request):
-    return render(request, 'paneles/administra.html') # Ajusta al nombre exacto de tu archivo
+    return render(request, 'paneles/administrador.html')
+@login_required
+def panel_alertas(request):
+    return render(request, 'paneles/alertas.html')
+
+@login_required
+def panel_gestion(request):
+    return render(request, 'paneles/gestion.html')

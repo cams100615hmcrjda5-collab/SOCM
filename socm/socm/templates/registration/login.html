@@ -1,0 +1,104 @@
+{% extends 'base.html' %}
+
+{% block title %}Iniciar Sesión - SOCM{% endblock %}
+{% block body_class %}socm-fondo-auth{% endblock %}
+
+{% block extra_css %}
+<style>
+    .socm-auth-box {
+        width: 100%;
+        max-width: 460px;
+        margin: auto;
+        padding: 16px 12px 28px;
+        text-align: center;
+        color: #0b3954;
+    }
+    .socm-auth-box h2 {
+        font-size: clamp(1.35rem, 4.5vw, 1.8rem);
+        display: inline-block;
+        border-bottom: 2px dashed #0b3954;
+        padding-bottom: 4px;
+        margin-bottom: 24px;
+    }
+    .socm-campo {
+        text-align: left;
+        margin-bottom: 18px;
+    }
+    .socm-campo label {
+        display: block;
+        font-weight: bold;
+        margin-bottom: 8px;
+        font-size: clamp(0.95rem, 2.8vw, 1.05rem);
+    }
+    .socm-campo input,
+    .socm-campo select {
+        width: 100%;
+        background-color: #96b4c4;
+        border: none;
+        border-radius: 22px;
+        padding: 12px 18px;
+        font-size: 1rem;
+        color: #0b3954;
+    }
+    .btn-submit {
+        margin-top: 14px;
+        background-color: #96b4c4;
+        color: #ffffff;
+        border: none;
+        border-radius: 18px;
+        padding: 12px 34px;
+        font-size: clamp(0.95rem, 3vw, 1.1rem);
+        font-weight: bold;
+        cursor: pointer;
+        max-width: 100%;
+    }
+    .socm-link {
+        margin-top: 22px;
+        font-weight: bold;
+        font-size: clamp(0.9rem, 2.6vw, 1rem);
+    }
+    .socm-link a {
+        color: #0b3954;
+        text-decoration: none;
+        border-bottom: 1px dotted #0b3954;
+    }
+    .socm-error {
+        color: #a11;
+        font-weight: bold;
+        margin-bottom: 12px;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="socm-auth-box">
+    <h2>INICIAR SESION</h2>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="socm-error">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+
+    <form method="post">
+        {% csrf_token %}
+        {% if form.correo %}
+            <div class="socm-campo">
+                {{ form.correo.label_tag }}
+                {{ form.correo }}
+            </div>
+            <div class="socm-campo">
+                {{ form.password.label_tag }}
+                {{ form.password }}
+            </div>
+        {% else %}
+            {{ form.as_p }}
+        {% endif %}
+        <button type="submit" class="btn-submit">INICIAR SESION</button>
+    </form>
+
+    <div class="socm-link">
+        <a href="{% url 'registro' %}">¿no tienes cuenta? Registrese</a>
+    </div>
+</div>
+{% endblock %}
