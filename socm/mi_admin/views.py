@@ -348,7 +348,7 @@ def asistencias_alumnos(request):
         validas = stats['presentes'] + stats['justificados']
         porcentaje_asistencia = round((validas / stats['total']) * 100, 1)
 
-    return render(request, 'paneles/asistencias_alumnos.html', {
+    return render(request, 'paneles/asistencias_alumno.html', {
         'mis_asistencias': mis_asistencias,
         'mis_reportes': mis_reportes,
         'stats': stats,
